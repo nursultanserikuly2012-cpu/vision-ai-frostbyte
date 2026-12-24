@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#081426">
+<title>VISION.AI — FrostByte 2027</title>
+<style>
+:root{--bg:#071426;--panel:#10233d;--line:#294866;--blue:#7cc5ff;--mint:#79e3d9;--text:#f3f7ff;--muted:#b1c1d5}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#102b4b,#071426 58%);color:var(--text);font:16px/1.5 system-ui,Arial,sans-serif}
+main{max-width:760px;margin:auto;padding:22px 15px 40px}.head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:32px}.brand{font-weight:850;letter-spacing:1px}.mark{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--mint));color:#071426;margin-right:9px}.pill{font-size:11px;color:var(--mint);border:1px solid #397b82;border-radius:30px;padding:5px 9px}
+h1{font-size:clamp(32px,8vw,48px);line-height:1.05;letter-spacing:-1px;margin:0 0 12px}h1 span{color:var(--blue)}.intro{color:var(--muted);font-size:18px;margin:0 0 25px}
+.panel{background:#10243deF;border:1px solid var(--line);border-radius:20px;padding:18px;margin:15px 0;box-shadow:0 12px 35px #0002}.panel h2{font-size:19px;margin:0 0 14px}.screen{aspect-ratio:4/3;background:#050d18;border:1px solid #29425f;border-radius:14px;overflow:hidden;display:grid;place-items:center}.screen img,.screen video{width:100%;height:100%;object-fit:contain;display:none}.empty{text-align:center;color:var(--muted);padding:20px}.empty strong{display:block;color:var(--text);font-size:18px;margin:8px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}.btn{border:1px solid #3b5b7b;background:#142c49;color:var(--text);border-radius:12px;padding:12px 14px;font-size:14px;font-weight:750;cursor:pointer}.btn.main{background:linear-gradient(100deg,var(--blue),var(--mint));border:0;color:#071426}.btn:disabled{opacity:.4;cursor:not-allowed}.btn label{cursor:pointer}.status{color:var(--muted);font-size:13px;margin-top:10px;min-height:20px}.field{width:100%;padding:12px;border:1px solid #3a5b7c;border-radius:11px;background:#07182b;color:white;font:inherit;margin:7px 0 12px}.label{font-size:13px;color:var(--muted);font-weight:700}.answer{white-space:pre-wrap;min-height:60px;color:#eef5ff}.small{font-size:12px;color:var(--muted)}.warning{background:#302b20;border-left:4px solid #ffc66b;padding:12px;border-radius:9px;color:#f1dfbd;font-size:13px}.foot{text-align:center;color:#8da2bc;font-size:12px;margin-top:24px}
+@media(max-width:480px){main{padding:17px 12px 30px}.panel{padding:14px}.btn{flex:1}}
+</style>
+</head>
+<body><main>
+<header class="head"><div class="brand"><span class="mark">V</span>VISION.AI</div><span class="pill">FROSTBYTE 2027</span></header>
+<h1>Мир вокруг.<br><span>Понятный голосом.</span></h1>
+<p class="intro">Прототип помощника доступности. Загрузи фото, проверь голосовое чтение и протестируй демонстрационный сценарий.</p>
+
+<section class="panel">
+<h2>01 / Фото или камера</h2>
+<div class="screen"><video id="video" autoplay playsinline></video><img id="photo" alt="Загруженное изображение"><div class="empty" id="empty"><div style="font-size:34px">◎</div><strong>Изображение ещё не выбрано</strong><span class="small">Можно загрузить фото из галереи.</span></div></div>
+<div class="actions">
+<button class="btn main" id="cameraBtn">Включить камеру</button>
+<button class="btn" id="shotBtn" disabled>Снимок</button>
+<label class="btn" for="file" style="display:inline-flex;align-items:center;justify-content:center">Загрузить фото</label>
+<input id="file" type="file" accept="image/*" hidden>
+</div><div class="status" id="cameraStatus">Для камеры нужен сайт с HTTPS и разрешение браузера. Загрузка фото работает отдельно.</div>
+</section>
+
+<section class="panel">
+<h2>02 / Описание изображения</h2>
+<p class="small">Настоящий ИИ подключается через защищённый серверный API. Ключ нельзя безопасно хранить в HTML-файле, поэтому в этой версии нет поля для секретного ключа.</p>
+<label class="label" for="backend">Адрес серверного API (настроит разработчик)</label>
+<input class="field" id="backend" type="url" placeholder="https://ваш-сервер.example/analyze">
+<div class="actions"><button class="btn main" id="analyzeBtn" disabled>Анализировать фото</button><button class="btn" id="demoBtn">Показать демо-ответ</button></div>
+<div class="status" id="aiStatus">Выберите изображение. Демо-режим не использует настоящий ИИ.</div>
+<div class="answer" id="answer">Здесь появится описание.</div>
+<div class="actions"><button class="btn" id="speakBtn" disabled>Прочитать ответ</button><button class="btn" id="stopBtn">Остановить голос</button></div>
+</section>
+
+<section class="panel">
+<h2>03 / Голосовые функции</h2>
+<p class="small">Озвучивание ответа работает отдельно от распознавания речи. Если браузер не разрешает микрофон, приложением всё равно можно пользоваться кнопками.</p>
+<div class="actions"><button class="btn main" id="voiceBtn">Начать голосовую команду</button></div>
+<div class="status" id="voiceStatus">Голосовое распознавание зависит от браузера и разрешения микрофона.</div>
+</section>
+<div class="warning"><b>Безопасность:</b> это учебный прототип, не средство навигации. Не полагайтесь на его ответы при переходе дороги или обходе препятствий. Демо-ответ является примером и не описывает загруженное фото.</div>
+<div class="foot">VISION.AI · FrostByte 2027 · Prototype</div>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+let stream=null, dataUrl=null, answer='';
+function status(id,t){el(id).textContent=t}
+function showImage(url){dataUrl=url;el('photo').src=url;el('photo').style.display='block';el('video').style.display='none';el('empty').style.display='none';el('analyzeBtn').disabled=false;status('cameraStatus','Фото загружено.');status('aiStatus','Фото готово. Для настоящего анализа нужен серверный API.')}
+el('file').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){status('cameraStatus','Выберите файл изображения.');return}const r=new FileReader();r.onload=()=>showImage(r.result);r.readAsDataURL(f)});
+el('cameraBtn').addEventListener('click',async()=>{try{if(!navigator.mediaDevices?.getUserMedia)throw Error('Камера доступна только в поддерживаемом браузере через HTTPS.');stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});el('video').srcObject=stream;el('video').style.display='block';el('photo').style.display='none';el('empty').style.display='none';el('shotBtn').disabled=false;status('cameraStatus','Камера включена.');}catch(e){status('cameraStatus','Камера не запущена: '+e.message+' Используйте загрузку фото.')}});
+el('shotBtn').addEventListener('click',()=>{const v=el('video');if(!v.videoWidth)return;const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);showImage(c.toDataURL('image/jpeg',.88))});
+el('demoBtn').addEventListener('click',()=>{answer='ДЕМОНСТРАЦИОННЫЙ ПРИМЕР, НЕ АНАЛИЗ ВАШЕГО ФОТО.\n\nПеред вами может находиться предмет или препятствие. В реальной версии ИИ должен описать видимые объекты, их расположение и возможные риски. Всегда проверяйте обстановку самостоятельно и не используйте это описание для навигации.';el('answer').textContent=answer;el('speakBtn').disabled=false;status('aiStatus','Показан демонстрационный текст. Загруженное фото не анализировалось.')});
+el('analyzeBtn').addEventListener('click',async()=>{const endpoint=el('backend').value.trim();if(!dataUrl){status('aiStatus','Сначала выберите фото.');return}if(!endpoint){status('aiStatus','Настоящий ИИ пока не подключён. Нужен HTTPS-сервер с API.');return}try{new URL(endpoint)}catch{status('aiStatus','Проверьте адрес серверного API.');return}el('analyzeBtn').disabled=true;status('aiStatus','Отправка изображения на сервер…');try{const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image:dataUrl})});if(!res.ok)throw Error('Сервер ответил с кодом '+res.status);const obj=await res.json();answer=String(obj.description||obj.text||'Сервер не вернул описание.');el('answer').textContent=answer;el('speakBtn').disabled=!answer;status('aiStatus','Анализ получен от сервера.')}catch(e){status('aiStatus','Не удалось связаться с сервером: '+e.message)}finally{el('analyzeBtn').disabled=false}});
+function speak(t){if(!('speechSynthesis'in window)){status('voiceStatus','Озвучивание не поддерживается этим браузером.');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ru-RU';u.rate=.95;u.onstart=()=>status('voiceStatus','Читаю ответ…');u.onend=()=>status('voiceStatus','Чтение завершено.');speechSynthesis.speak(u)}
+el('speakBtn').addEventListener('click',()=>{if(answer)speak(answer)});el('stopBtn').addEventListener('click',()=>{if('speechSynthesis'in window)speechSynthesis.cancel();status('voiceStatus','Озвучивание остановлено.')});
+el('voiceBtn').addEventListener('click',()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){status('voiceStatus','Распознавание речи не поддерживается. Используйте кнопки.');return}const r=new SR();r.lang='ru-RU';r.onstart=()=>status('voiceStatus','Слушаю…');r.onerror=e=>status('voiceStatus','Микрофон недоступен: '+e.error+'. Разрешите доступ в настройках сайта или используйте кнопки.');r.onresult=e=>{const t=e.results[0][0].transcript.toLowerCase();status('voiceStatus','Распознано: '+t);if(t.includes('прочитай'))el('speakBtn').click();else if(t.includes('демо'))el('demoBtn').click();else status('voiceStatus','Доступные команды: «прочитай» или «демо».')};r.start()});
+window.addEventListener('beforeunload',()=>{if(stream)stream.getTracks().forEach(t=>t.stop())});
+</script></body></html>
